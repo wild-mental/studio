@@ -2,12 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useForm } from 'react-hook-form';
+import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useWizardStore } from '@/lib/store';
 import { useAutoSave, type AutoSaveStatus } from '@/hooks/useAutoSave';
 import { Button } from '@/components/ui/button';
-import { Form } from '@/components/ui/form';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import type { z } from 'zod';
@@ -94,7 +93,7 @@ export function WizardStepWrapper<T extends z.ZodType<any, any>>({
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
-        <Form {...form}>
+        <FormProvider {...form}>
           <form onSubmit={(e) => e.preventDefault()} className="space-y-8">
             {children}
             <div className="flex justify-between pt-4">
@@ -108,7 +107,7 @@ export function WizardStepWrapper<T extends z.ZodType<any, any>>({
               )}
             </div>
           </form>
-        </Form>
+        </FormProvider>
       </CardContent>
     </Card>
   );
