@@ -3,8 +3,6 @@
 import { useFormContext } from 'react-hook-form';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { WizardStepWrapper } from '../WizardStepWrapper';
-import { pmfDiagnosisSchema } from '@/lib/schemas';
 import { pmfQuestions, pmfReport } from '@/lib/pmf-questions';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -12,41 +10,23 @@ import { PmfScoreGauge } from '@/components/charts/PmfScoreGauge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AlertTriangle, Lightbulb } from 'lucide-react';
 
-export default function PmfDiagnosisStep() {
-  const [showReport, setShowReport] = useState(false);
-  const form = useFormContext();
-  const surveyAnswers = form.watch('survey') || {};
-  const questionCount = pmfQuestions.length;
-  const answeredCount = Object.keys(surveyAnswers).length;
+const PmfReport = ({ score, onBack }: { score: number, onBack: () => void}) => {
+    const getReportItems = (category: 'risks' | 'suggestions') => {
+        if(score < 40) return pmfReport[category].high;
+        if(score < 70) return pmfReport[category].medium;
+        return pmfReport[category].low;
+      }
+      
+      const keyRisks = getReportItems('risks');
+      const suggestions = getReportItems('suggestions');
 
-  const calculateScore = () => {
-    if (answeredCount < questionCount) return 0;
-    const totalValue = Object.values(surveyAnswers).reduce((sum, value) => sum + parseInt(value as string, 10), 0);
-    const maxScore = questionCount * 5;
-    return Math.round((totalValue / maxScore) * 100);
-  };
-  
-  const score = calculateScore();
-
-  const getReportItems = (category: 'risks' | 'suggestions') => {
-    if(score < 40) return pmfReport[category].high;
-    if(score < 70) return pmfReport[category].medium;
-    return pmfReport[category].low;
-  }
-  
-  const keyRisks = getReportItems('risks');
-  const suggestions = getReportItems('suggestions');
-
-
-  if (showReport) {
-    return (
-        <WizardStepWrapper
-            stepId="pmfDiagnosis"
-            title="PMF 진단 리포트"
-            description="설문 결과를 바탕으로 한 PMF 진단 리포트입니다."
-            schema={pmfDiagnosisSchema}
-        >
-            <div className="space-y-8">
+      return (
+        <Card>
+            <CardHeader>
+                <CardTitle>PMF 진단 리포트</CardTitle>
+                <CardDescription>설문 결과를 바탕으로 한 PMF 진단 리포트입니다.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div className="md:col-span-1">
                         <PmfScoreGauge score={score} />
@@ -83,20 +63,35 @@ export default function PmfDiagnosisStep() {
                     </div>
                 </div>
                 <div className="text-center">
-                    <Button variant="outline" onClick={() => setShowReport(false)}>설문으로 돌아가기</Button>
+                    <Button variant="outline" onClick={onBack}>설문으로 돌아가기</Button>
                 </div>
-            </div>
-      </WizardStepWrapper>
-    );
+            </CardContent>
+        </Card>
+      )
+}
+
+export default function PmfDiagnosisStep() {
+  const [showReport, setShowReport] = useState(false);
+  const form = useFormContext();
+  const surveyAnswers = form.watch('survey') || {};
+  const questionCount = pmfQuestions.length;
+  const answeredCount = Object.keys(surveyAnswers).filter(key => surveyAnswers[key] !== undefined).length;
+
+  const calculateScore = () => {
+    if (answeredCount < questionCount) return 0;
+    const totalValue = Object.values(surveyAnswers).reduce((sum, value) => sum + parseInt(value as string, 10), 0);
+    const maxScore = questionCount * 5;
+    return Math.round((totalValue / maxScore) * 100);
+  };
+  
+  const score = calculateScore();
+
+  if (showReport) {
+    return <PmfReport score={score} onBack={() => setShowReport(false)} />
   }
 
   return (
-    <WizardStepWrapper
-      stepId="pmfDiagnosis"
-      title="PMF(Product-Market Fit) 진단"
-      description="몇 가지 질문에 답하여 제품-시장 적합성을 진단해보세요."
-      schema={pmfDiagnosisSchema}
-    >
+    <>
       <div className="space-y-8">
         {pmfQuestions.map((question, index) => (
           <FormField
@@ -133,6 +128,6 @@ export default function PmfDiagnosisStep() {
             </Button>
         </div>
       </div>
-    </WizardStepWrapper>
+    </>
   );
 }

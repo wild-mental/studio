@@ -3,20 +3,12 @@
 import { useFormContext } from 'react-hook-form';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
-import { WizardStepWrapper } from '../WizardStepWrapper';
 import { stepQuestions } from '@/lib/questions';
-import { marketAnalysisSchema } from '@/lib/schemas';
 
 export default function MarketAnalysisStep() {
-  const { title, description, placeholder } = stepQuestions.marketAnalysis;
+  const { placeholder } = stepQuestions.marketAnalysis;
 
   return (
-    <WizardStepWrapper
-      stepId="marketAnalysis"
-      title={title}
-      description={description}
-      schema={marketAnalysisSchema}
-    >
       <FormField
         name="analysis"
         render={({ field }) => (
@@ -33,6 +25,5 @@ export default function MarketAnalysisStep() {
           </FormItem>
         )}
       />
-    </WizardStepWrapper>
   );
 }

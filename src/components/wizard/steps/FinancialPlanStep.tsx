@@ -3,8 +3,6 @@
 import { useFormContext } from 'react-hook-form';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { WizardStepWrapper } from '../WizardStepWrapper';
-import { financialPlanSchema } from '@/lib/schemas';
 import { useFinancialCalc } from '@/hooks/useFinancialCalc';
 import { BepChart } from '@/components/charts/BepChart';
 import { UnitEconomicsChart } from '@/components/charts/UnitEconomicsChart';
@@ -22,12 +20,7 @@ export default function FinancialPlanStep() {
   );
 
   return (
-    <WizardStepWrapper
-      stepId="financialPlan"
-      title="재무 계획"
-      description="핵심 재무 지표를 입력하고 시뮬레이션을 확인하세요."
-      schema={financialPlanSchema}
-    >
+    <>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <FormField
           control={form.control}
@@ -105,6 +98,6 @@ export default function FinancialPlanStep() {
             </FormItem>
           )}
         />
-    </WizardStepWrapper>
+    </>
   );
 }
