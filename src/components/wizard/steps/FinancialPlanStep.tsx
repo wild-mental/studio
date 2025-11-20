@@ -29,7 +29,7 @@ export default function FinancialPlanStep() {
             <FormItem>
               <FormLabel>월 평균 고객 수 (명)</FormLabel>
               <FormControl>
-                <Input type="number" {...field} />
+                <Input type="number" {...field} value={field.value ?? ''} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -42,7 +42,7 @@ export default function FinancialPlanStep() {
             <FormItem>
               <FormLabel>객단가 (원)</FormLabel>
               <FormControl>
-                <Input type="number" {...field} />
+                <Input type="number" {...field} value={field.value ?? ''} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -55,7 +55,7 @@ export default function FinancialPlanStep() {
             <FormItem>
               <FormLabel>고객획득비용 (CAC, 원)</FormLabel>
               <FormControl>
-                <Input type="number" {...field} />
+                <Input type="number" {...field} value={field.value ?? ''} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -68,7 +68,7 @@ export default function FinancialPlanStep() {
             <FormItem>
               <FormLabel>월 고정비 (원)</FormLabel>
               <FormControl>
-                <Input type="number" {...field} />
+                <Input type="number" {...field} value={field.value ?? ''} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -90,6 +90,7 @@ export default function FinancialPlanStep() {
               <FormControl>
                 <Textarea
                   {...field}
+                  value={field.value ?? ''}
                   rows={5}
                   placeholder="예: 초기 3년간의 매출 성장률, 주요 비용 항목, 예상 자금 조달 계획 등을 자유롭게 기술해주세요."
                 />
