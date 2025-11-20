@@ -30,7 +30,7 @@ export default function WizardSidebar() {
       className="border-r border-border/20 bg-card text-card-foreground"
     >
       <SidebarHeader className="p-4">
-        <a href="/" className="flex items-center gap-2">
+        <a href="/" className="flex items-center gap-2 text-sidebar-foreground/90">
           <Bot className="w-8 h-8 text-primary" />
           <span className="font-bold text-lg group-data-[collapsible=icon]:hidden">BizPlanAI</span>
         </a>
@@ -52,7 +52,7 @@ export default function WizardSidebar() {
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
-        <Button variant="ghost" className="w-full justify-start gap-2" onClick={handleReset}>
+        <Button variant="ghost" className="w-full justify-start gap-2 text-sidebar-foreground/90" onClick={handleReset}>
           <Home className="h-5 w-5" />
           <span className="group-data-[collapsible=icon]:hidden">
             처음으로
